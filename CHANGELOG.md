@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ResolvableSource`; Lets a source resolve a URL into a manga, optionally with a specific chapter.
 - `SMangaUpdate.related`; Optional callback returning manga related to the one being updated, lazily fetched only when the app asks for it. `null` means the source doesn't provide related manga, an empty list means it found none.
 - `SManga.DROPPED` and `SManga.UPCOMING`; Statuses for manga the source stopped releasing while its publication goes on, and manga that hasn't started publishing.
+- `ImageDecoder`; Decodes images with the app's own image decoder, for formats Android can't decode on every version (AVIF, JPEG XL, HEIF).
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

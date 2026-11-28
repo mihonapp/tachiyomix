@@ -13,6 +13,9 @@ message Index {
   // Contact and community information for the store.
   Contact contact = 4;
 
+  // Icon image URL of the store.
+  optional string iconUrl = 5;
+
   // List of all extensions published by this store,
   // or a URL linking to a extension list file.
   oneof extensions {

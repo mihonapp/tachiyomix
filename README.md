@@ -42,6 +42,9 @@ Extensions are required to declare the following features and metadata to be cor
         <!-- Target library version -->
         <meta-data android:name="tachiyomix.extensionLib" android:value="1.6" />
 
+        <!-- Only for a pre-release: its number, e.g. 1 with extensionLib 1.7 for 1.7.0-pr1 -->
+        <!-- <meta-data android:name="tachiyomix.extensionLibPreRelease" android:value="1" /> -->
+
         <!-- The fully qualified (or relative to package name) class name of the extension -->
         <meta-data android:name="tachiyomi.extension.class" android:value=".Mihon" />
     </application>

@@ -46,7 +46,7 @@ message Extension {
   // Downloadable resources for this extension.
   Resources resources = 3;
 
-  // Version of the extension API in MAJOR.MINOR format.
+  // Version of the extension API in MAJOR.MINOR(prN) format, e.g. "1.6" or "1.7pr1" for a pre-release.
   string extensionLib = 4;
 
   // Version code of the extension build.

@@ -311,9 +311,9 @@ public final class eu/kanade/tachiyomi/source/model/Page {
 public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 	public static final field Companion Leu/kanade/tachiyomi/source/model/SChapter$Companion;
 	public abstract fun getChapter_number ()F
+	public abstract fun getContentAccess ()Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess;
 	public abstract fun getDate_upload ()J
 	public abstract fun getLanguage ()Ljava/lang/String;
-	public abstract fun getLocked ()Z
 	public abstract fun getMemo ()Lkotlinx/serialization/json/JsonObject;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getNote ()Ljava/lang/String;
@@ -323,9 +323,9 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 	public abstract fun getUrl ()Ljava/lang/String;
 	public abstract fun getVolume ()Ljava/lang/String;
 	public abstract fun setChapter_number (F)V
+	public abstract fun setContentAccess (Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess;)V
 	public abstract fun setDate_upload (J)V
 	public abstract fun setLanguage (Ljava/lang/String;)V
-	public abstract fun setLocked (Z)V
 	public abstract fun setMemo (Lkotlinx/serialization/json/JsonObject;)V
 	public abstract fun setName (Ljava/lang/String;)V
 	public abstract fun setNote (Ljava/lang/String;)V
@@ -338,6 +338,41 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 
 public final class eu/kanade/tachiyomi/source/model/SChapter$Companion {
 	public final fun create ()Leu/kanade/tachiyomi/source/model/SChapter;
+}
+
+public abstract interface class eu/kanade/tachiyomi/source/model/SChapter$ContentAccess {
+}
+
+public final class eu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Locked : eu/kanade/tachiyomi/source/model/SChapter$ContentAccess {
+	public static final field INSTANCE Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Locked;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Open : eu/kanade/tachiyomi/source/model/SChapter$ContentAccess {
+	public static final field INSTANCE Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Open;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Scheduled : eu/kanade/tachiyomi/source/model/SChapter$ContentAccess {
+	public fun <init> (Lkotlin/time/Instant;)V
+	public final fun component1 ()Lkotlin/time/Instant;
+	public final fun copy (Lkotlin/time/Instant;)Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Scheduled;
+	public static synthetic fun copy$default (Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Scheduled;Lkotlin/time/Instant;ILjava/lang/Object;)Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Scheduled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUnlockAt ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Unlocked : eu/kanade/tachiyomi/source/model/SChapter$ContentAccess {
+	public static final field INSTANCE Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Unlocked;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class eu/kanade/tachiyomi/source/model/SManga {

@@ -434,9 +434,9 @@ public final class eu/kanade/tachiyomi/source/model/SManga$Companion {
 }
 
 public final class eu/kanade/tachiyomi/source/model/SManga$ReadingMode : java/lang/Enum {
-	public static final field LEFT_TO_RIGHT Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
-	public static final field LONG_STRIP Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
-	public static final field RIGHT_TO_LEFT Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
+	public static final field LeftToRight Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
+	public static final field LongStrip Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
+	public static final field RightToLeft Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
 	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;

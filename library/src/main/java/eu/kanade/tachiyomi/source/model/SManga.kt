@@ -132,9 +132,14 @@ interface SManga {
     }
 
     enum class ReadingMode {
-        RIGHT_TO_LEFT,
-        LEFT_TO_RIGHT,
-        LONG_STRIP,
+        /** Pages read from right to left, as in most manga. */
+        RightToLeft,
+
+        /** Pages read from left to right, as in most comics. */
+        LeftToRight,
+
+        /** One continuous vertical strip, as in most webtoons. */
+        LongStrip,
     }
 
     companion object {

@@ -353,7 +353,6 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun getArtist ()Ljava/lang/String;
 	public abstract fun getAuthor ()Ljava/lang/String;
 	public abstract fun getBanner ()Ljava/lang/String;
-	public abstract fun getContentRating ()Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
 	public abstract fun getDescription ()Ljava/lang/String;
 	public abstract fun getGenre ()Ljava/lang/String;
 	public abstract fun getGenres ()Ljava/util/List;
@@ -362,6 +361,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun getMemo ()Lkotlinx/serialization/json/JsonObject;
 	public abstract fun getReadingMode ()Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
 	public abstract fun getScore ()Ljava/lang/Integer;
+	public abstract fun getSexualContent ()Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
 	public abstract fun getStatus ()I
 	public abstract fun getThumbnail_url ()Ljava/lang/String;
 	public abstract fun getTitle ()Ljava/lang/String;
@@ -371,7 +371,6 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun setArtist (Ljava/lang/String;)V
 	public abstract fun setAuthor (Ljava/lang/String;)V
 	public abstract fun setBanner (Ljava/lang/String;)V
-	public abstract fun setContentRating (Leu/kanade/tachiyomi/source/model/SManga$ContentRating;)V
 	public abstract fun setDescription (Ljava/lang/String;)V
 	public abstract fun setGenre (Ljava/lang/String;)V
 	public abstract fun setGenres (Ljava/util/List;)V
@@ -380,6 +379,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun setMemo (Lkotlinx/serialization/json/JsonObject;)V
 	public abstract fun setReadingMode (Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;)V
 	public abstract fun setScore (Ljava/lang/Integer;)V
+	public abstract fun setSexualContent (Leu/kanade/tachiyomi/source/model/SManga$SexualContent;)V
 	public abstract fun setStatus (I)V
 	public abstract fun setThumbnail_url (Ljava/lang/String;)V
 	public abstract fun setTitle (Ljava/lang/String;)V
@@ -398,15 +398,6 @@ public final class eu/kanade/tachiyomi/source/model/SManga$Companion {
 	public final fun create ()Leu/kanade/tachiyomi/source/model/SManga;
 }
 
-public final class eu/kanade/tachiyomi/source/model/SManga$ContentRating : java/lang/Enum {
-	public static final field ADULT Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
-	public static final field SAFE Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
-	public static final field SUGGESTIVE Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
-	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
-}
-
 public final class eu/kanade/tachiyomi/source/model/SManga$ReadingMode : java/lang/Enum {
 	public static final field LEFT_TO_RIGHT Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
 	public static final field LONG_STRIP Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
@@ -414,6 +405,17 @@ public final class eu/kanade/tachiyomi/source/model/SManga$ReadingMode : java/la
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
 	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SManga$SexualContent : java/lang/Enum {
+	public static final field Erotic Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
+	public static final field Pornographic Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
+	public static final field Safe Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
+	public static final field Sensual Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
+	public static final field Suggestive Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
+	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
 }
 
 public final class eu/kanade/tachiyomi/source/model/SMangaUpdate {

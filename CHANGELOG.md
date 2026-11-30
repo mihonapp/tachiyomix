@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SManga.genres`; Manga genres in list format.
 - `SManga.banner`; Optional URL for the banner image associated with the manga.
 - `SManga.altTitles`; List of alternative titles associated with the manga.
-- `SManga.contentRating`; Content rating of the manga.
+- `SManga.sexualContent`; Sexual content level of the manga.
 - `SManga.score`; Source-provided rating score of the manga.
 - `SManga.readingMode`; Preferred reading mode indicated by the source.
 - `SManga.language`; Primary language of the manga, represented as an IETF BCP 47 language tag.

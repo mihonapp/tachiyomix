@@ -53,15 +53,15 @@ Extensions are required to declare the following features and metadata to be cor
 
 ## 🔧 App Requirements
 
-Host apps using `tachiyomix` should have a min sdk of 26 and must include the following dependencies (or newer compatible versions) to ensure compatibility with version **1.6**:
+Host apps using `tachiyomix` should have a min sdk of 26 and must include the following dependencies (or newer compatible versions) to ensure compatibility with version **1.7**:
 
 | Dependency            | Artifact(s)                                                                                                                                                                 | Version      |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| Kotlin                | `org.jetbrains.kotlin:kotlin-stdlib`                                                                                                                                        | `2.4.0`      |
+| Kotlin                | `org.jetbrains.kotlin:kotlin-stdlib`                                                                                                                                        | `2.4.21`     |
 | kotlinx.coroutines    | `org.jetbrains.kotlinx:kotlinx-coroutines-core`                                                                                                                             | `1.11.0`     |
-| kotlinx.serialization | `org.jetbrains.kotlinx:kotlinx-serialization-json` <br> `org.jetbrains.kotlinx:kotlinx-serialization-json-okio` <br> `org.jetbrains.kotlinx:kotlinx-serialization-protobuf` | `1.11.0`     |
-| OkHttp                | `com.squareup.okhttp3:okhttp` <br> `com.squareup.okhttp3:okhttp-brotli` <br> `com.squareup.okhttp3:okhttp-zstd`                                                             | `5.5.0`      |
-| jsoup                 | `org.jsoup:jsoup`                                                                                                                                                           | `1.23.1`     |
+| kotlinx.serialization | `org.jetbrains.kotlinx:kotlinx-serialization-json` <br> `org.jetbrains.kotlinx:kotlinx-serialization-json-okio` <br> `org.jetbrains.kotlinx:kotlinx-serialization-protobuf` | `1.13.0`     |
+| OkHttp                | `com.squareup.okhttp3:okhttp` <br> `com.squareup.okhttp3:okhttp-brotli` <br> `com.squareup.okhttp3:okhttp-zstd`                                                             | `5.5.1`      |
+| jsoup                 | `org.jsoup:jsoup`                                                                                                                                                           | `1.24.1`     |
 | Injekt                | `com.github.mihonapp:injekt`                                                                                                                                                | `91edab2317` |
 
 ## 📄 License

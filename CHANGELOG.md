@@ -57,7 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Other
 - Dropped the RxJava and RxAndroid dependencies along with the last Observable based APIs.
 - Relicense the project under Mozilla Public License 2.0; `tachiyomix` library remain under Apache License 2.0.
-- Bump host app dependency requirements; Kotlin → `2.4.10`, kotlinx.coroutines → `1.11.0`, kotlinx.serialization → `1.11.0`, OkHttp → `5.5.0`, jsoup → `1.23.1`.
+- Bump host app dependency requirements; Kotlin → `2.4.21`, kotlinx.coroutines → `1.11.0`, kotlinx.serialization → `1.13.0`, OkHttp → `5.5.1`, jsoup → `1.24.1`.
 
 ## [1.6.0] - Jun 28, 2026
 ### Added

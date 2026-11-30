@@ -15,7 +15,7 @@ android {
 }
 
 mavenPublishing {
-    coordinates("com.github.mihonapp", "tachiyomix", "1.6.0-SNAPSHOT")
+    coordinates("com.github.mihonapp", "tachiyomix", "1.7.0-pr1")
 
     pom {
         name.set("TachiyomiX")

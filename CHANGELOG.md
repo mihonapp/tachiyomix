@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+
+## [1.7.0-pr1] - Dec 1, 2026
 ### Breaking Changes
 - Bump Android `minSdk` to `26`.
 
@@ -96,5 +98,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump Android `compileSdk` to `37`.
 - Replace dependency `com.github.inorichi.injekt:injekt-core` → `com.github.mihonapp:injekt`.
 
-[Unreleased]: https://github.com/mihonapp/tachiyomix/compare/1.6.0...main
+[Unreleased]: https://github.com/mihonapp/tachiyomix/compare/1.7.0-pr1...main
+[1.7.0-pr1]: https://github.com/mihonapp/tachiyomix/compare/1.6.0...1.7.0-pr1
 [1.6.0]: https://github.com/mihonapp/tachiyomix/compare/607fb6e...1.6.0

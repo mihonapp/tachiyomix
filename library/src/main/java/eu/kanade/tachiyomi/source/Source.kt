@@ -92,13 +92,13 @@ interface Source {
      *
      * If a value is not requested, the existing provided value can be returned as-is.
      * The host app may apply any returned updates regardless of the flags,
-     * so it’s best to avoid returning unintended or inaccurate data.
+     * so care should be taken to only return accurate and intentional changes.
      *
      * @since tachiyomix 1.6
      * @param manga The manga to fetch updates for.
      * @param chapters Existing chapters of the manga
-     * @param fetchDetails Whether to include updated manga details.
-     * @param fetchChapters Whether to include available chapters.
+     * @param fetchDetails Whether to fetch updated manga details.
+     * @param fetchChapters Whether to fetch available chapters.
      */
     suspend fun getMangaUpdate(
         manga: SManga,

@@ -142,6 +142,21 @@ public abstract interface class eu/kanade/tachiyomi/source/ConfigurableSource {
 	public abstract fun setupPreferenceScreen (Landroidx/preference/PreferenceScreen;)V
 }
 
+public abstract interface class eu/kanade/tachiyomi/source/ResolvableSource {
+	public abstract fun isResolvable (Ljava/lang/String;)Z
+	public abstract fun resolve (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class eu/kanade/tachiyomi/source/ResolvableSource$Resource {
+}
+
+public final class eu/kanade/tachiyomi/source/ResolvableSource$Resource$Manga : eu/kanade/tachiyomi/source/ResolvableSource$Resource {
+	public fun <init> (Leu/kanade/tachiyomi/source/model/SManga;Leu/kanade/tachiyomi/source/model/SChapter;)V
+	public synthetic fun <init> (Leu/kanade/tachiyomi/source/model/SManga;Leu/kanade/tachiyomi/source/model/SChapter;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getChapter ()Leu/kanade/tachiyomi/source/model/SChapter;
+	public final fun getManga ()Leu/kanade/tachiyomi/source/model/SManga;
+}
+
 public abstract interface class eu/kanade/tachiyomi/source/Source {
 	public fun getFilterList ()Leu/kanade/tachiyomi/source/model/FilterList;
 	public abstract fun getId ()J

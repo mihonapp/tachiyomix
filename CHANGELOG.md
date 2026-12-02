@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Added
+- `AppInfo.getMaxSexualContent`; Highest sexual content tier allowed by the app's content warning preference.
 
 ## [1.7.0-pr1] - Dec 1, 2026
 ### Breaking Changes

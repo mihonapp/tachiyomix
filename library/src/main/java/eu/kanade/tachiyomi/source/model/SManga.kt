@@ -59,6 +59,17 @@ interface SManga {
     var language: String?
 
     /**
+     * Language the manga was originally published in.
+     *
+     * Expected to be a valid IETF BCP 47 language tag, following the same format as [language].
+     * `null` if unknown.
+     *
+     * @see language
+     * @since tachiyomix 1.7
+     */
+    var originalLanguage: String?
+
+    /**
      * Sexual content rating of the manga.
      *
      * Indicates how suitable the manga's content is for different audiences, from [SexualContent.Safe] for no
@@ -72,14 +83,14 @@ interface SManga {
     var sexualContent: SexualContent
 
     /**
-     * Source-provided rating score for the manga.
+     * Source-provided rating of the manga.
      *
-     * Must be a percentile value (e.g., between 0 and 100).
-     * `null` if no rating is available.
+     * `null` if the source has no rating for it.
      *
+     * @see Rating
      * @since tachiyomix 1.7
      */
-    var score: Int?
+    var rating: Rating?
 
     var description: String?
 
@@ -87,6 +98,28 @@ interface SManga {
     var genre: String?
 
     var genres: List<String>
+
+    /**
+     * Links to other sites about the manga, such as its official site or where to buy it.
+     *
+     * @see ExternalLink
+     * @since tachiyomix 1.7
+     */
+    var externalLinks: List<ExternalLink>
+
+    /**
+     * Ids of the manga on trackers, keyed by tracker.
+     *
+     * Lets the app link the manga to its tracker entries directly, instead of asking the user to
+     * search for them. Each value must be a unique identifier of the manga on the tracker, as used
+     * primarily by its API, or otherwise on its site.
+     *
+     * Only include trackers the source knows the id for. Defaults to an empty map.
+     *
+     * @see Tracker
+     * @since tachiyomix 1.7
+     */
+    var trackers: Map<Tracker, String>
 
     /**
      * Preferred reading mode provided by the source, or the majority from the source.
@@ -113,6 +146,55 @@ interface SManga {
     var memo: JsonObject
 
     var initialized: Boolean
+
+    /**
+     * Rating of a manga on the source.
+     *
+     * @property score Percentile score, between 0 and 100.
+     * @property votes Number of ratings behind [score], `null` if unknown.
+     * @since tachiyomix 1.7
+     */
+    class Rating(
+        val score: Int,
+        val votes: Int? = null,
+    )
+
+    /**
+     * Link to another site about a manga.
+     *
+     * @property label What the link is, shown to the user as given.
+     * @property url Absolute URL of the link.
+     * @property language Language of the linked site, as an IETF BCP 47 tag like [SManga.language].
+     * `null` if unknown or not tied to a language.
+     * @since tachiyomix 1.7
+     */
+    class ExternalLink(
+        val label: String,
+        val url: String,
+        val language: String? = null,
+    )
+
+    /**
+     * Trackers a source can give the manga's id for in [SManga.trackers].
+     *
+     * Only trackers with a public, stable id per manga are listed, since the same id must work for
+     * every user of the tracker.
+     *
+     * @since tachiyomix 1.7
+     */
+    enum class Tracker {
+        AniList,
+        Bangumi,
+        Comick,
+        Hikka,
+        Kitsu,
+        MangaBaka,
+        MangaUpdates,
+        MyAnimeList,
+        Shikimori,
+        AnimePlanet,
+        NovelUpdates,
+    }
 
     enum class SexualContent {
         /** No sexual themes, nudity or innuendo. */

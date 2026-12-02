@@ -320,6 +320,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 	public abstract fun getNumber ()Ljava/lang/String;
 	public abstract fun getScanlator ()Ljava/lang/String;
 	public abstract fun getScanlators ()Ljava/util/List;
+	public abstract fun getThumbnail ()Leu/kanade/tachiyomi/source/model/SChapter$Thumbnail;
 	public abstract fun getUrl ()Ljava/lang/String;
 	public abstract fun getVolume ()Ljava/lang/String;
 	public abstract fun setChapter_number (F)V
@@ -332,6 +333,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 	public abstract fun setNumber (Ljava/lang/String;)V
 	public abstract fun setScanlator (Ljava/lang/String;)V
 	public abstract fun setScanlators (Ljava/util/List;)V
+	public abstract fun setThumbnail (Leu/kanade/tachiyomi/source/model/SChapter$Thumbnail;)V
 	public abstract fun setUrl (Ljava/lang/String;)V
 	public abstract fun setVolume (Ljava/lang/String;)V
 }
@@ -375,6 +377,13 @@ public final class eu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Unloc
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class eu/kanade/tachiyomi/source/model/SChapter$Thumbnail {
+	public fun <init> (Ljava/lang/String;D)V
+	public synthetic fun <init> (Ljava/lang/String;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAspectRatio ()D
+	public final fun getUrl ()Ljava/lang/String;
+}
+
 public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public static final field CANCELLED I
 	public static final field COMPLETED I
@@ -389,17 +398,20 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun getAuthor ()Ljava/lang/String;
 	public abstract fun getBanner ()Ljava/lang/String;
 	public abstract fun getDescription ()Ljava/lang/String;
+	public abstract fun getExternalLinks ()Ljava/util/List;
 	public abstract fun getGenre ()Ljava/lang/String;
 	public abstract fun getGenres ()Ljava/util/List;
 	public abstract fun getInitialized ()Z
 	public abstract fun getLanguage ()Ljava/lang/String;
 	public abstract fun getMemo ()Lkotlinx/serialization/json/JsonObject;
+	public abstract fun getOriginalLanguage ()Ljava/lang/String;
+	public abstract fun getRating ()Leu/kanade/tachiyomi/source/model/SManga$Rating;
 	public abstract fun getReadingMode ()Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
-	public abstract fun getScore ()Ljava/lang/Integer;
 	public abstract fun getSexualContent ()Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
 	public abstract fun getStatus ()I
 	public abstract fun getThumbnail_url ()Ljava/lang/String;
 	public abstract fun getTitle ()Ljava/lang/String;
+	public abstract fun getTrackers ()Ljava/util/Map;
 	public abstract fun getUpdate_strategy ()Leu/kanade/tachiyomi/source/model/UpdateStrategy;
 	public abstract fun getUrl ()Ljava/lang/String;
 	public abstract fun setAltTitles (Ljava/util/List;)V
@@ -407,17 +419,20 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun setAuthor (Ljava/lang/String;)V
 	public abstract fun setBanner (Ljava/lang/String;)V
 	public abstract fun setDescription (Ljava/lang/String;)V
+	public abstract fun setExternalLinks (Ljava/util/List;)V
 	public abstract fun setGenre (Ljava/lang/String;)V
 	public abstract fun setGenres (Ljava/util/List;)V
 	public abstract fun setInitialized (Z)V
 	public abstract fun setLanguage (Ljava/lang/String;)V
 	public abstract fun setMemo (Lkotlinx/serialization/json/JsonObject;)V
+	public abstract fun setOriginalLanguage (Ljava/lang/String;)V
+	public abstract fun setRating (Leu/kanade/tachiyomi/source/model/SManga$Rating;)V
 	public abstract fun setReadingMode (Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;)V
-	public abstract fun setScore (Ljava/lang/Integer;)V
 	public abstract fun setSexualContent (Leu/kanade/tachiyomi/source/model/SManga$SexualContent;)V
 	public abstract fun setStatus (I)V
 	public abstract fun setThumbnail_url (Ljava/lang/String;)V
 	public abstract fun setTitle (Ljava/lang/String;)V
+	public abstract fun setTrackers (Ljava/util/Map;)V
 	public abstract fun setUpdate_strategy (Leu/kanade/tachiyomi/source/model/UpdateStrategy;)V
 	public abstract fun setUrl (Ljava/lang/String;)V
 }
@@ -431,6 +446,21 @@ public final class eu/kanade/tachiyomi/source/model/SManga$Companion {
 	public static final field PUBLISHING_FINISHED I
 	public static final field UNKNOWN I
 	public final fun create ()Leu/kanade/tachiyomi/source/model/SManga;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SManga$ExternalLink {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SManga$Rating {
+	public fun <init> (ILjava/lang/Integer;)V
+	public synthetic fun <init> (ILjava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getScore ()I
+	public final fun getVotes ()Ljava/lang/Integer;
 }
 
 public final class eu/kanade/tachiyomi/source/model/SManga$ReadingMode : java/lang/Enum {
@@ -451,6 +481,23 @@ public final class eu/kanade/tachiyomi/source/model/SManga$SexualContent : java/
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
 	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SManga$Tracker : java/lang/Enum {
+	public static final field AniList Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field AnimePlanet Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field Bangumi Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field Comick Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field Hikka Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field Kitsu Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field MangaBaka Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field MangaUpdates Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field MyAnimeList Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field NovelUpdates Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static final field Shikimori Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$Tracker;
+	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$Tracker;
 }
 
 public final class eu/kanade/tachiyomi/source/model/SMangaUpdate {

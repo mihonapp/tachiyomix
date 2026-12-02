@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SMangaUpdate.related`; Optional callback returning manga related to the one being updated, lazily fetched only when the app asks for it. `null` means the source doesn't provide related manga, an empty list means it found none.
 - `SManga.DROPPED` and `SManga.UPCOMING`; Statuses for manga the source stopped releasing while its publication goes on, and manga that hasn't started publishing.
 - `ImageDecoder`; Decodes images with the app's own image decoder, for formats Android can't decode on every version (AVIF, JPEG XL, HEIF).
+- `AppInfo.getMaxContentRating`; Highest content rating the user allows in the app, for sources that filter results on their server.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

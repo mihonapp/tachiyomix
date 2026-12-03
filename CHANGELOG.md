@@ -18,11 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SManga.externalLinks`; Links to other sites about the manga (e.g., official site or store).
 - `SManga.trackers`; Ids of the manga on supported trackers, letting the app match tracker entries without searching.
 - `SChapter.thumbnail`; Optional thumbnail image of the chapter, with its aspect ratio.
-- `SManga.contentRating`; Content rating of the manga: safe, suggestive, adult or pornographic.
+- `SManga.contentRating`; Age-based content rating of the manga: everyone, teen, mature or adults.
+
+### Changed
+- `SManga.sexualContent` is nullable, `null` if unknown.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.
-- `SManga.sexualContent`; Removed in favor of `SManga.contentRating`.
 
 ## [1.7.0-pr1] - Dec 1, 2026
 ### Breaking Changes

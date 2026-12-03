@@ -70,9 +70,22 @@ interface SManga {
     var originalLanguage: String?
 
     /**
-     * Content rating of the manga.
+     * Sexual content rating of the manga.
      *
-     * Defaults to [ContentRating.Safe].
+     * Indicates how suitable the manga's content is for different audiences, from [SexualContent.Safe] for no
+     * sexual content to [SexualContent.Pornographic] for explicit content. Mostly relevant for sources with an
+     * `isNsfw` marker.
+     *
+     * `null` if unknown.
+     *
+     * @since tachiyomix 1.7
+     */
+    var sexualContent: SexualContent?
+
+    /**
+     * Age-based content rating of the manga, independent of [sexualContent].
+     *
+     * Defaults to [ContentRating.Everyone].
      *
      * @since tachiyomix 1.7
      */
@@ -194,15 +207,32 @@ interface SManga {
 
     enum class ContentRating {
         /** Suitable for all ages. */
+        Everyone,
+
+        /** Suitable for ages 13 and up. May contain violence, suggestive themes or strong language. */
+        Teen,
+
+        /** Suitable for ages 17 and up. May contain intense violence, gore, sexual content or strong language. */
+        Mature,
+
+        /** Suitable for adults only. */
+        Adults,
+    }
+
+    enum class SexualContent {
+        /** No sexual themes, nudity or innuendo. */
         Safe,
 
-        /** Mildly mature content, such as innuendo or fanservice, suitable for teens. */
+        /** Innuendo, fanservice or swimwear, with intimacy only implied. */
         Suggestive,
 
-        /** Content intended for adults only. */
-        Adult,
+        /** Partial nudity and obscured sex scenes. */
+        Sensual,
 
-        /** Explicit sexual content. */
+        /** Full nudity and graphic sex scenes, short of showing penetration. */
+        Erotic,
+
+        /** Explicit sex acts made mainly for arousal. */
         Pornographic,
     }
 

@@ -85,11 +85,11 @@ interface SManga {
     /**
      * Age-based content rating of the manga, independent of [sexualContent].
      *
-     * Defaults to [ContentRating.Everyone].
+     * `null` if unknown.
      *
      * @since tachiyomix 1.7
      */
-    var contentRating: ContentRating
+    var contentRating: ContentRating?
 
     /**
      * Source-provided rating of the manga.

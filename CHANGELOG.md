@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SManga.externalLinks`; Links to other sites about the manga (e.g., official site or store).
 - `SManga.trackers`; Ids of the manga on supported trackers, letting the app match tracker entries without searching.
 - `SChapter.thumbnail`; Optional thumbnail image of the chapter, with its aspect ratio.
+- `SManga.stats`; Views, likes and followers of the manga.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

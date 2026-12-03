@@ -122,6 +122,16 @@ interface SManga {
     var trackers: Map<Tracker, String>
 
     /**
+     * Counts of the manga's audience, keyed by statistic.
+     *
+     * Each value is the total for the whole manga, not for a single chapter. Defaults to an empty map.
+     *
+     * @see Stat
+     * @since tachiyomix 1.7
+     */
+    var stats: Map<Stat, Long>
+
+    /**
      * Preferred reading mode provided by the source, or the majority from the source.
      *
      * Leave it `null` if the source provides entries of various modes and doesn't provide explicit data.
@@ -194,6 +204,22 @@ interface SManga {
         Shikimori,
         AnimePlanet,
         NovelUpdates,
+    }
+
+    /**
+     * Statistics of a manga in [SManga.stats].
+     *
+     * @since tachiyomix 1.7
+     */
+    enum class Stat {
+        /** Number of times the manga was viewed or read. */
+        Views,
+
+        /** Number of likes the manga received. */
+        Likes,
+
+        /** Number of users following the manga, such as subscribers or bookmarks. */
+        Followers,
     }
 
     enum class SexualContent {

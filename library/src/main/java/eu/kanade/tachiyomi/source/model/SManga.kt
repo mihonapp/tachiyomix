@@ -209,10 +209,10 @@ interface SManga {
         /** Suitable for all ages. */
         Everyone,
 
-        /** Suitable for ages 13 and up. May contain violence, suggestive themes or strong language. */
+        /** Suitable for teens. May contain violence, suggestive themes or strong language. */
         Teen,
 
-        /** Suitable for ages 17 and up. May contain intense violence, gore, sexual content or strong language. */
+        /** Suitable for mature readers. May contain intense violence, gore, sexual content or strong language. */
         Mature,
 
         /** Suitable for adults only. */

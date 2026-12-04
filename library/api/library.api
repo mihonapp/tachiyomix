@@ -397,6 +397,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun getArtist ()Ljava/lang/String;
 	public abstract fun getAuthor ()Ljava/lang/String;
 	public abstract fun getBanner ()Ljava/lang/String;
+	public abstract fun getContentRating ()Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
 	public abstract fun getDescription ()Ljava/lang/String;
 	public abstract fun getExternalLinks ()Ljava/util/List;
 	public abstract fun getGenre ()Ljava/lang/String;
@@ -408,7 +409,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun getRating ()Leu/kanade/tachiyomi/source/model/SManga$Rating;
 	public abstract fun getReadingMode ()Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;
 	public abstract fun getSexualContent ()Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
-	public abstract fun getStats ()Ljava/util/Map;
+	public abstract fun getStats ()Leu/kanade/tachiyomi/source/model/SManga$Stats;
 	public abstract fun getStatus ()I
 	public abstract fun getThumbnail_url ()Ljava/lang/String;
 	public abstract fun getTitle ()Ljava/lang/String;
@@ -419,6 +420,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun setArtist (Ljava/lang/String;)V
 	public abstract fun setAuthor (Ljava/lang/String;)V
 	public abstract fun setBanner (Ljava/lang/String;)V
+	public abstract fun setContentRating (Leu/kanade/tachiyomi/source/model/SManga$ContentRating;)V
 	public abstract fun setDescription (Ljava/lang/String;)V
 	public abstract fun setExternalLinks (Ljava/util/List;)V
 	public abstract fun setGenre (Ljava/lang/String;)V
@@ -430,7 +432,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun setRating (Leu/kanade/tachiyomi/source/model/SManga$Rating;)V
 	public abstract fun setReadingMode (Leu/kanade/tachiyomi/source/model/SManga$ReadingMode;)V
 	public abstract fun setSexualContent (Leu/kanade/tachiyomi/source/model/SManga$SexualContent;)V
-	public abstract fun setStats (Ljava/util/Map;)V
+	public abstract fun setStats (Leu/kanade/tachiyomi/source/model/SManga$Stats;)V
 	public abstract fun setStatus (I)V
 	public abstract fun setThumbnail_url (Ljava/lang/String;)V
 	public abstract fun setTitle (Ljava/lang/String;)V
@@ -448,6 +450,16 @@ public final class eu/kanade/tachiyomi/source/model/SManga$Companion {
 	public static final field PUBLISHING_FINISHED I
 	public static final field UNKNOWN I
 	public final fun create ()Leu/kanade/tachiyomi/source/model/SManga;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SManga$ContentRating : java/lang/Enum {
+	public static final field Adults Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static final field Everyone Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static final field Mature Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static final field Teen Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
 }
 
 public final class eu/kanade/tachiyomi/source/model/SManga$ExternalLink {
@@ -485,13 +497,21 @@ public final class eu/kanade/tachiyomi/source/model/SManga$SexualContent : java/
 	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$SexualContent;
 }
 
-public final class eu/kanade/tachiyomi/source/model/SManga$Stat : java/lang/Enum {
-	public static final field Followers Leu/kanade/tachiyomi/source/model/SManga$Stat;
-	public static final field Likes Leu/kanade/tachiyomi/source/model/SManga$Stat;
-	public static final field Views Leu/kanade/tachiyomi/source/model/SManga$Stat;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$Stat;
-	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$Stat;
+public final class eu/kanade/tachiyomi/source/model/SManga$Stats {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;)Leu/kanade/tachiyomi/source/model/SManga$Stats;
+	public static synthetic fun copy$default (Leu/kanade/tachiyomi/source/model/SManga$Stats;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Leu/kanade/tachiyomi/source/model/SManga$Stats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFollowers ()Ljava/lang/Long;
+	public final fun getLikes ()Ljava/lang/Long;
+	public final fun getViews ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class eu/kanade/tachiyomi/source/model/SManga$Tracker : java/lang/Enum {

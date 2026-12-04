@@ -76,11 +76,20 @@ interface SManga {
      * sexual content to [SexualContent.Pornographic] for explicit content. Mostly relevant for sources with an
      * `isNsfw` marker.
      *
-     * Defaults to [SexualContent.Safe].
+     * `null` if unknown.
      *
      * @since tachiyomix 1.7
      */
-    var sexualContent: SexualContent
+    var sexualContent: SexualContent?
+
+    /**
+     * Age-based content rating of the manga, independent of [sexualContent].
+     *
+     * `null` if unknown.
+     *
+     * @since tachiyomix 1.7
+     */
+    var contentRating: ContentRating?
 
     /**
      * Source-provided rating of the manga.
@@ -122,14 +131,11 @@ interface SManga {
     var trackers: Map<Tracker, String>
 
     /**
-     * Counts of the manga's audience, keyed by statistic.
+     * Counts for the whole manga. Defaults to [Stats] with all counts unknown.
      *
-     * Each value is the total for the whole manga, not for a single chapter. Defaults to an empty map.
-     *
-     * @see Stat
      * @since tachiyomix 1.7
      */
-    var stats: Map<Stat, Long>
+    var stats: Stats
 
     /**
      * Preferred reading mode provided by the source, or the majority from the source.
@@ -207,19 +213,31 @@ interface SManga {
     }
 
     /**
-     * Statistics of a manga in [SManga.stats].
+     * Counts for a manga on the source. A count is `null` if the source does not provide it.
      *
+     * @property views Number of times the manga was viewed or read.
+     * @property likes Number of likes the manga received.
+     * @property followers Number of users following the manga, such as subscribers or bookmarks.
      * @since tachiyomix 1.7
      */
-    enum class Stat {
-        /** Number of times the manga was viewed or read. */
-        Views,
+    data class Stats(
+        val views: Long? = null,
+        val likes: Long? = null,
+        val followers: Long? = null,
+    )
 
-        /** Number of likes the manga received. */
-        Likes,
+    enum class ContentRating {
+        /** Suitable for all ages. */
+        Everyone,
 
-        /** Number of users following the manga, such as subscribers or bookmarks. */
-        Followers,
+        /** Suitable for teens. May contain violence, suggestive themes or strong language. */
+        Teen,
+
+        /** Suitable for mature readers. May contain intense violence, gore, sexual content or strong language. */
+        Mature,
+
+        /** Suitable for adults only. */
+        Adults,
     }
 
     enum class SexualContent {

@@ -76,11 +76,20 @@ interface SManga {
      * sexual content to [SexualContent.Pornographic] for explicit content. Mostly relevant for sources with an
      * `isNsfw` marker.
      *
-     * Defaults to [SexualContent.Safe].
+     * `null` if unknown.
      *
      * @since tachiyomix 1.7
      */
-    var sexualContent: SexualContent
+    var sexualContent: SexualContent?
+
+    /**
+     * Age-based content rating of the manga, independent of [sexualContent].
+     *
+     * `null` if unknown.
+     *
+     * @since tachiyomix 1.7
+     */
+    var contentRating: ContentRating?
 
     /**
      * Source-provided rating of the manga.
@@ -194,6 +203,20 @@ interface SManga {
         Shikimori,
         AnimePlanet,
         NovelUpdates,
+    }
+
+    enum class ContentRating {
+        /** Suitable for all ages. */
+        Everyone,
+
+        /** Suitable for teens. May contain violence, suggestive themes or strong language. */
+        Teen,
+
+        /** Suitable for mature readers. May contain intense violence, gore, sexual content or strong language. */
+        Mature,
+
+        /** Suitable for adults only. */
+        Adults,
     }
 
     enum class SexualContent {

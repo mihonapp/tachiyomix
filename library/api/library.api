@@ -397,6 +397,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun getArtist ()Ljava/lang/String;
 	public abstract fun getAuthor ()Ljava/lang/String;
 	public abstract fun getBanner ()Ljava/lang/String;
+	public abstract fun getContentRating ()Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
 	public abstract fun getDescription ()Ljava/lang/String;
 	public abstract fun getExternalLinks ()Ljava/util/List;
 	public abstract fun getGenre ()Ljava/lang/String;
@@ -418,6 +419,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun setArtist (Ljava/lang/String;)V
 	public abstract fun setAuthor (Ljava/lang/String;)V
 	public abstract fun setBanner (Ljava/lang/String;)V
+	public abstract fun setContentRating (Leu/kanade/tachiyomi/source/model/SManga$ContentRating;)V
 	public abstract fun setDescription (Ljava/lang/String;)V
 	public abstract fun setExternalLinks (Ljava/util/List;)V
 	public abstract fun setGenre (Ljava/lang/String;)V
@@ -446,6 +448,16 @@ public final class eu/kanade/tachiyomi/source/model/SManga$Companion {
 	public static final field PUBLISHING_FINISHED I
 	public static final field UNKNOWN I
 	public final fun create ()Leu/kanade/tachiyomi/source/model/SManga;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SManga$ContentRating : java/lang/Enum {
+	public static final field Adults Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static final field Everyone Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static final field Mature Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static final field Teen Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
+	public static fun values ()[Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
 }
 
 public final class eu/kanade/tachiyomi/source/model/SManga$ExternalLink {

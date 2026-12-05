@@ -320,6 +320,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 	public abstract fun getNumber ()Ljava/lang/String;
 	public abstract fun getScanlator ()Ljava/lang/String;
 	public abstract fun getScanlators ()Ljava/util/List;
+	public abstract fun getStats ()Leu/kanade/tachiyomi/source/model/SChapter$Stats;
 	public abstract fun getThumbnail ()Leu/kanade/tachiyomi/source/model/SChapter$Thumbnail;
 	public abstract fun getUrl ()Ljava/lang/String;
 	public abstract fun getVolume ()Ljava/lang/String;
@@ -333,6 +334,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 	public abstract fun setNumber (Ljava/lang/String;)V
 	public abstract fun setScanlator (Ljava/lang/String;)V
 	public abstract fun setScanlators (Ljava/util/List;)V
+	public abstract fun setStats (Leu/kanade/tachiyomi/source/model/SChapter$Stats;)V
 	public abstract fun setThumbnail (Leu/kanade/tachiyomi/source/model/SChapter$Thumbnail;)V
 	public abstract fun setUrl (Ljava/lang/String;)V
 	public abstract fun setVolume (Ljava/lang/String;)V
@@ -373,6 +375,21 @@ public final class eu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Sched
 public final class eu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Unlocked : eu/kanade/tachiyomi/source/model/SChapter$ContentAccess {
 	public static final field INSTANCE Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess$Unlocked;
 	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SChapter$Stats {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Long;Ljava/lang/Long;)Leu/kanade/tachiyomi/source/model/SChapter$Stats;
+	public static synthetic fun copy$default (Leu/kanade/tachiyomi/source/model/SChapter$Stats;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Leu/kanade/tachiyomi/source/model/SChapter$Stats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLikes ()Ljava/lang/Long;
+	public final fun getViews ()Ljava/lang/Long;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

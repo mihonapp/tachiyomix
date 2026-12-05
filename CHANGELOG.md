@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SManga.trackers`; Ids of the manga on supported trackers, letting the app match tracker entries without searching.
 - `SManga.stats`; Views, likes and followers of the manga.
 - `SChapter.thumbnail`; Optional thumbnail image of the chapter, with its aspect ratio.
+- `SChapter.stats`; Views and likes of the chapter.
 - `SManga.contentRating`; Age-based content rating of the manga: everyone, teen, mature or adults.
 
 ### Removed

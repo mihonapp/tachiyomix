@@ -123,6 +123,13 @@ interface SChapter {
     var note: String?
 
     /**
+     * Counts for the chapter. Defaults to [Stats] with all counts unknown.
+     *
+     * @since tachiyomix 1.7
+     */
+    var stats: Stats
+
+    /**
      * Extra metadata associated with the chapter.
      *
      * The JSON object is not visible to users and intended for internal or source-specific
@@ -145,6 +152,18 @@ interface SChapter {
     class Thumbnail(
         val url: String,
         val aspectRatio: Double = 1.0,
+    )
+
+    /**
+     * Counts for a chapter on the source. A count is `null` if the source does not provide it.
+     *
+     * @property views Number of times the chapter was viewed or read.
+     * @property likes Number of likes the chapter received.
+     * @since tachiyomix 1.7
+     */
+    data class Stats(
+        val views: Long? = null,
+        val likes: Long? = null,
     )
 
     sealed interface ContentAccess {

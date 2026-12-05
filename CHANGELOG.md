@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SChapter.language`; Language of the chapter content, represented as an IETF BCP 47 language tag.
 - `SChapter.contentAccess`; Access state of the chapter (e.g., open, unlocked, locked or scheduled).
 - `SMangaUpdate` constructors taking suspend lambdas; Lets sources defer fetching the details or the chapters, so the app doesn't wait for both when they come from separate endpoints.
+- `SManga.DROPPED` and `SManga.UPCOMING`; new values for `SManga.status`
 
 ### Deprecated
 - `CatalogueSource`; Deprecated in favor of `Source`.

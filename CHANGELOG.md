@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SChapter.thumbnail`; Optional thumbnail image of the chapter, with its aspect ratio.
 - `SChapter.stats`; Views and likes of the chapter.
 - `SManga.contentRating`; Age-based content rating of the manga: everyone, teen, mature or adults.
+- `Page.backgroundMusicUrl`; Audio to play while the page is shown, one continuous track across pages with the same URL.
+- `SChapter.hasMusic`; Whether the chapter has background music.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

@@ -7,7 +7,7 @@ class Page(
     val index: Int,
     val url: String = "",
     var imageUrl: String? = null,
-    var backgroundMusicUrl: String? = null,
+    var musicUrl: String? = null,
 ) {
     var uri: Uri? = null
 

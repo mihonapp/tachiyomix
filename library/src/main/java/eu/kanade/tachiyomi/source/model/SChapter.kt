@@ -134,7 +134,7 @@ interface SChapter {
      *
      * Defaults to `false`.
      *
-     * @see Page.backgroundMusicUrl
+     * @see Page.musicUrl
      * @since tachiyomix 1.7
      */
     var hasMusic: Boolean

@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SChapter.thumbnail`; Optional thumbnail image of the chapter, with its aspect ratio.
 - `SChapter.stats`; Views and likes of the chapter.
 - `SManga.contentRating`; Age-based content rating of the manga: everyone, teen, mature or adults.
+- `ResolvableSource`; Lets a source resolve a URL into a manga, optionally with a specific chapter.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

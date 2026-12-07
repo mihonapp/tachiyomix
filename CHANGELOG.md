@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SChapter.thumbnail`; Optional thumbnail image of the chapter, with its aspect ratio.
 - `SChapter.stats`; Views and likes of the chapter.
 - `SManga.contentRating`; Age-based content rating of the manga: everyone, teen, mature or adults.
+- `ResolvableSource`; Lets a source resolve a URL into a manga, optionally with a specific chapter.
+- `SMangaUpdate.related`; Optional callback returning manga related to the one being updated, lazily fetched only when the app asks for it. `null` means the source doesn't provide related manga, an empty list means it found none.
 - `Page.backgroundMusicUrl`; Audio to play while the page is shown, one continuous track across pages with the same URL.
 - `SChapter.hasMusic`; Whether the chapter has background music.
 

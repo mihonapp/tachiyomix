@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SChapter.hasMusic`; Whether the chapter has background music.
 
 ### Deprecated
-- `Page` constructor with `uri`; Use the constructor without it.
+- `Page.uri` and the `Page` constructor with `uri`; Not used by sources.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

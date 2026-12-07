@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Page.backgroundMusicUrl`; Audio to play while the page is shown, one continuous track across pages with the same URL.
 - `SChapter.hasMusic`; Whether the chapter has background music.
 
+### Deprecated
+- `Page` constructor with `uri`; Use the constructor without it.
+
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.
 - `SManga.sexualContent`; Removed in favor of `SManga.contentRating`.

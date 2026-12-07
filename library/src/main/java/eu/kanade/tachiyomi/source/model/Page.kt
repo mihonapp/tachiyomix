@@ -4,8 +4,19 @@ import android.net.Uri
 
 @Suppress("Unused")
 class Page(
+    /**
+     * Position of the page in the chapter, starting at `0`.
+     */
     val index: Int,
+    /**
+     * URL of the page, for sources that get [imageUrl] from it in
+     * [getImageUrl][eu.kanade.tachiyomi.source.online.HttpSource.getImageUrl]. Empty if not used.
+     */
     val url: String = "",
+    /**
+     * URL of the page image. `null` to get it from [url] with
+     * [getImageUrl][eu.kanade.tachiyomi.source.online.HttpSource.getImageUrl].
+     */
     var imageUrl: String? = null,
     /**
      * URL of the music playing while this page is shown, requested like page images.
@@ -17,6 +28,9 @@ class Page(
      */
     var musicUrl: String? = null,
 ) {
+    /**
+     * Location of the page image on the device.
+     */
     @Deprecated("Not used by sources")
     var uri: Uri? = null
 

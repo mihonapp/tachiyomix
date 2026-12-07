@@ -8,14 +8,5 @@ class Page(
     val url: String = "",
     var imageUrl: String? = null,
     var uri: Uri? = null,
-) {
-    /**
-     * URL of the background music for this page, requested like page images.
-     *
-     * Consecutive pages with the same URL are one track. `null` for no music.
-     *
-     * @see SChapter.hasMusic
-     * @since tachiyomix 1.7
-     */
-    var backgroundMusicUrl: String? = null
-}
+    var backgroundMusicUrl: String? = null,
+)

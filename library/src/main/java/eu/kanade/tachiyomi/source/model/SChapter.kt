@@ -130,6 +130,16 @@ interface SChapter {
     var stats: Stats
 
     /**
+     * Whether the chapter has background music.
+     *
+     * Defaults to `false`.
+     *
+     * @see Page.musicKey
+     * @since tachiyomix 1.7
+     */
+    var hasMusic: Boolean
+
+    /**
      * Extra metadata associated with the chapter.
      *
      * The JSON object is not visible to users and intended for internal or source-specific

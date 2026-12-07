@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SManga.DROPPED` and `SManga.UPCOMING`; Statuses for manga the source stopped releasing while its publication goes on, and manga that hasn't started publishing.
 - `ImageDecoder`; Decodes images with the app's own image decoder, for formats Android can't decode on every version (AVIF, JPEG XL, HEIF).
 - `AppInfo.getMaxContentRating`; Highest content rating the user allows in the app, for sources that filter results on their server.
+- `Page.musicKey`; Music to play while the page is shown, one continuous track across pages with the same key.
+- `SChapter.hasMusic`; Whether the chapter has background music.
+- `HttpSource.musicRequest`; Request for the music of `Page.musicKey`.
+
+### Deprecated
+- `Page.uri` and the `Page` constructor with `uri`; Not used by sources.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

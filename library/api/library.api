@@ -314,13 +314,17 @@ public final class eu/kanade/tachiyomi/source/model/MangasPage {
 }
 
 public final class eu/kanade/tachiyomi/source/model/Page {
-	public fun <init> (ILjava/lang/String;Ljava/lang/String;Landroid/net/Uri;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Landroid/net/Uri;)V
 	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Landroid/net/Uri;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getImageUrl ()Ljava/lang/String;
 	public final fun getIndex ()I
+	public final fun getMusicKey ()Ljava/lang/String;
 	public final fun getUri ()Landroid/net/Uri;
 	public final fun getUrl ()Ljava/lang/String;
 	public final fun setImageUrl (Ljava/lang/String;)V
+	public final fun setMusicKey (Ljava/lang/String;)V
 	public final fun setUri (Landroid/net/Uri;)V
 }
 
@@ -329,6 +333,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 	public abstract fun getChapter_number ()F
 	public abstract fun getContentAccess ()Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess;
 	public abstract fun getDate_upload ()J
+	public abstract fun getHasMusic ()Z
 	public abstract fun getLanguage ()Ljava/lang/String;
 	public abstract fun getMemo ()Lkotlinx/serialization/json/JsonObject;
 	public abstract fun getName ()Ljava/lang/String;
@@ -343,6 +348,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SChapter {
 	public abstract fun setChapter_number (F)V
 	public abstract fun setContentAccess (Leu/kanade/tachiyomi/source/model/SChapter$ContentAccess;)V
 	public abstract fun setDate_upload (J)V
+	public abstract fun setHasMusic (Z)V
 	public abstract fun setLanguage (Ljava/lang/String;)V
 	public abstract fun setMemo (Lkotlinx/serialization/json/JsonObject;)V
 	public abstract fun setName (Ljava/lang/String;)V
@@ -594,6 +600,7 @@ public abstract class eu/kanade/tachiyomi/source/online/HttpSource : eu/kanade/t
 	public fun getVersionId ()I
 	protected fun headersBuilder ()Lokhttp3/Headers$Builder;
 	protected fun imageRequest (Leu/kanade/tachiyomi/source/model/Page;)Lokhttp3/Request;
+	protected fun musicRequest (Leu/kanade/tachiyomi/source/model/Page;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun setUrlWithoutDomain (Leu/kanade/tachiyomi/source/model/SChapter;Ljava/lang/String;)V
 	public final fun setUrlWithoutDomain (Leu/kanade/tachiyomi/source/model/SManga;Ljava/lang/String;)V
 	public fun toString ()Ljava/lang/String;

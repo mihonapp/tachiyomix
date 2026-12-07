@@ -23,6 +23,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SManga.contentRating`; Age-based content rating of the manga: everyone, teen, mature or adults.
 - `ResolvableSource`; Lets a source resolve a URL into a manga, optionally with a specific chapter.
 - `SMangaUpdate.related`; Optional callback returning manga related to the one being updated, lazily fetched only when the app asks for it. `null` means the source doesn't provide related manga, an empty list means it found none.
+- `Filter`, `FilterValue` and `FilterValues` in `eu.kanade.tachiyomi.source.filter`; Filter definitions with stable ids, and their values as a separate immutable map.
+- `Source.getFilters`; Filters the source accepts for search, may load them from the site.
+- `Source.getSearchManga(page, query, FilterValues)`; Get a page with a list of manga for a query and filter values.
+
+### Deprecated
+- `Source.getFilterList` and `Source.getSearchManga(page, query, FilterList)`; Deprecated in favor of the filter API. See `Source.getFilters`.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

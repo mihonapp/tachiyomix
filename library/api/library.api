@@ -135,7 +135,10 @@ public abstract interface class eu/kanade/tachiyomi/source/CatalogueSource : eu/
 
 public final class eu/kanade/tachiyomi/source/CatalogueSource$DefaultImpls {
 	public static fun getFilterList (Leu/kanade/tachiyomi/source/CatalogueSource;)Leu/kanade/tachiyomi/source/model/FilterList;
+	public static fun getFilters (Leu/kanade/tachiyomi/source/CatalogueSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getLanguage (Leu/kanade/tachiyomi/source/CatalogueSource;)Ljava/lang/String;
+	public static fun getSearchManga (Leu/kanade/tachiyomi/source/CatalogueSource;ILjava/lang/String;Leu/kanade/tachiyomi/source/filter/FilterValues;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getSearchManga (Leu/kanade/tachiyomi/source/CatalogueSource;ILjava/lang/String;Leu/kanade/tachiyomi/source/model/FilterList;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract interface class eu/kanade/tachiyomi/source/ConfigurableSource {
@@ -159,6 +162,7 @@ public final class eu/kanade/tachiyomi/source/ResolvableSource$Resource$Manga : 
 
 public abstract interface class eu/kanade/tachiyomi/source/Source {
 	public fun getFilterList ()Leu/kanade/tachiyomi/source/model/FilterList;
+	public fun getFilters (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getId ()J
 	public abstract fun getLanguage ()Ljava/lang/String;
 	public abstract fun getLatestUpdates (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -166,12 +170,16 @@ public abstract interface class eu/kanade/tachiyomi/source/Source {
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getPageList (Leu/kanade/tachiyomi/source/model/SChapter;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPopularManga (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public abstract fun getSearchManga (ILjava/lang/String;Leu/kanade/tachiyomi/source/model/FilterList;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSearchManga (ILjava/lang/String;Leu/kanade/tachiyomi/source/filter/FilterValues;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSearchManga (ILjava/lang/String;Leu/kanade/tachiyomi/source/model/FilterList;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getSupportsLatest ()Z
 }
 
 public final class eu/kanade/tachiyomi/source/Source$DefaultImpls {
 	public static fun getFilterList (Leu/kanade/tachiyomi/source/Source;)Leu/kanade/tachiyomi/source/model/FilterList;
+	public static fun getFilters (Leu/kanade/tachiyomi/source/Source;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getSearchManga (Leu/kanade/tachiyomi/source/Source;ILjava/lang/String;Leu/kanade/tachiyomi/source/filter/FilterValues;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getSearchManga (Leu/kanade/tachiyomi/source/Source;ILjava/lang/String;Leu/kanade/tachiyomi/source/model/FilterList;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract interface class eu/kanade/tachiyomi/source/SourceFactory {
@@ -179,6 +187,178 @@ public abstract interface class eu/kanade/tachiyomi/source/SourceFactory {
 }
 
 public abstract interface class eu/kanade/tachiyomi/source/UnmeteredSource {
+}
+
+public abstract class eu/kanade/tachiyomi/source/filter/Filter {
+}
+
+public abstract class eu/kanade/tachiyomi/source/filter/Filter$Input : eu/kanade/tachiyomi/source/filter/Filter {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDefault ()Ljava/lang/Object;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$MultiSelect : eu/kanade/tachiyomi/source/filter/Filter$Input {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLeu/kanade/tachiyomi/source/filter/FilterValue$Selection;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ZLeu/kanade/tachiyomi/source/filter/FilterValue$Selection;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCanExclude ()Z
+	public final fun getOptions ()Ljava/util/List;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$Note : eu/kanade/tachiyomi/source/filter/Filter {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getText ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$Option {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$Section : eu/kanade/tachiyomi/source/filter/Filter {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun getFilters ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$Select : eu/kanade/tachiyomi/source/filter/Filter$Input {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getOptions ()Ljava/util/List;
+	public final fun getRequired ()Z
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$Sort : eu/kanade/tachiyomi/source/filter/Filter$Input {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Leu/kanade/tachiyomi/source/filter/FilterValue$Sort;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Leu/kanade/tachiyomi/source/filter/FilterValue$Sort;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getKeys ()Ljava/util/List;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$Sort$Key {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAscending ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getReversible ()Z
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$Text : eu/kanade/tachiyomi/source/filter/Filter$Input {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getPlaceholder ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/Filter$Toggle : eu/kanade/tachiyomi/source/filter/Filter$Input {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public abstract interface class eu/kanade/tachiyomi/source/filter/FilterValue {
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValue$Choice : eu/kanade/tachiyomi/source/filter/FilterValue {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Leu/kanade/tachiyomi/source/filter/FilterValue$Choice;
+	public static synthetic fun copy$default (Leu/kanade/tachiyomi/source/filter/FilterValue$Choice;Ljava/lang/String;ILjava/lang/Object;)Leu/kanade/tachiyomi/source/filter/FilterValue$Choice;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOption ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValue$Selection : eu/kanade/tachiyomi/source/filter/FilterValue {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Set;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/util/Set;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;Ljava/util/Set;)Leu/kanade/tachiyomi/source/filter/FilterValue$Selection;
+	public static synthetic fun copy$default (Leu/kanade/tachiyomi/source/filter/FilterValue$Selection;Ljava/util/Set;Ljava/util/Set;ILjava/lang/Object;)Leu/kanade/tachiyomi/source/filter/FilterValue$Selection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExcluded ()Ljava/util/Set;
+	public final fun getIncluded ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValue$Sort : eu/kanade/tachiyomi/source/filter/FilterValue {
+	public fun <init> (Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Leu/kanade/tachiyomi/source/filter/FilterValue$Sort;
+	public static synthetic fun copy$default (Leu/kanade/tachiyomi/source/filter/FilterValue$Sort;Ljava/lang/String;ZILjava/lang/Object;)Leu/kanade/tachiyomi/source/filter/FilterValue$Sort;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAscending ()Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValue$Text : eu/kanade/tachiyomi/source/filter/FilterValue {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Leu/kanade/tachiyomi/source/filter/FilterValue$Text;
+	public static synthetic fun copy$default (Leu/kanade/tachiyomi/source/filter/FilterValue$Text;Ljava/lang/String;ILjava/lang/Object;)Leu/kanade/tachiyomi/source/filter/FilterValue$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValue$Toggle : eu/kanade/tachiyomi/source/filter/FilterValue {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Leu/kanade/tachiyomi/source/filter/FilterValue$Toggle;
+	public static synthetic fun copy$default (Leu/kanade/tachiyomi/source/filter/FilterValue$Toggle;ZILjava/lang/Object;)Leu/kanade/tachiyomi/source/filter/FilterValue$Toggle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValues {
+	public static final field Companion Leu/kanade/tachiyomi/source/filter/FilterValues$Companion;
+	public final fun choice (Ljava/lang/String;)Ljava/lang/String;
+	public final fun contains (Ljava/lang/String;)Z
+	public final fun edit (Lkotlin/jvm/functions/Function1;)Leu/kanade/tachiyomi/source/filter/FilterValues;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Leu/kanade/tachiyomi/source/filter/Filter$Input;)Ljava/lang/Object;
+	public final fun get (Ljava/lang/String;)Leu/kanade/tachiyomi/source/filter/FilterValue;
+	public final fun getIds ()Ljava/util/Set;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public final fun plus (Leu/kanade/tachiyomi/source/filter/FilterValues;)Leu/kanade/tachiyomi/source/filter/FilterValues;
+	public final fun selection (Ljava/lang/String;)Leu/kanade/tachiyomi/source/filter/FilterValue$Selection;
+	public final fun sort (Ljava/lang/String;)Leu/kanade/tachiyomi/source/filter/FilterValue$Sort;
+	public final fun text (Ljava/lang/String;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public final fun toggle (Ljava/lang/String;)Ljava/lang/Boolean;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValues$Builder {
+	public final fun choose (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun exclude (Ljava/lang/String;[Ljava/lang/String;)V
+	public final fun include (Ljava/lang/String;[Ljava/lang/String;)V
+	public final fun remove (Ljava/lang/String;)V
+	public final fun set (Leu/kanade/tachiyomi/source/filter/Filter$Input;Ljava/lang/Object;)V
+	public final fun set (Ljava/lang/String;Leu/kanade/tachiyomi/source/filter/FilterValue;)V
+	public final fun sort (Ljava/lang/String;Ljava/lang/String;Z)V
+	public static synthetic fun sort$default (Leu/kanade/tachiyomi/source/filter/FilterValues$Builder;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)V
+	public final fun text (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun toggle (Ljava/lang/String;Z)V
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValues$Companion {
+	public final fun getEmpty ()Leu/kanade/tachiyomi/source/filter/FilterValues;
+}
+
+public final class eu/kanade/tachiyomi/source/filter/FilterValuesKt {
+	public static final fun FilterValues (Lkotlin/jvm/functions/Function1;)Leu/kanade/tachiyomi/source/filter/FilterValues;
 }
 
 public abstract class eu/kanade/tachiyomi/source/model/Filter {
@@ -579,6 +759,7 @@ public abstract class eu/kanade/tachiyomi/source/online/HttpSource : eu/kanade/t
 	public fun getChapterUrl (Leu/kanade/tachiyomi/source/model/SChapter;)Ljava/lang/String;
 	public fun getClient ()Lokhttp3/OkHttpClient;
 	public fun getFilterList ()Leu/kanade/tachiyomi/source/model/FilterList;
+	public fun getFilters (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getHeaders ()Lokhttp3/Headers;
 	public fun getHomeUrl ()Ljava/lang/String;
 	public fun getId ()J
@@ -586,6 +767,8 @@ public abstract class eu/kanade/tachiyomi/source/online/HttpSource : eu/kanade/t
 	public fun getLanguage ()Ljava/lang/String;
 	public fun getMangaUrl (Leu/kanade/tachiyomi/source/model/SManga;)Ljava/lang/String;
 	protected final fun getNetwork ()Leu/kanade/tachiyomi/network/NetworkHelper;
+	public fun getSearchManga (ILjava/lang/String;Leu/kanade/tachiyomi/source/filter/FilterValues;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSearchManga (ILjava/lang/String;Leu/kanade/tachiyomi/source/model/FilterList;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getVersionId ()I
 	protected fun headersBuilder ()Lokhttp3/Headers$Builder;
 	protected fun imageRequest (Leu/kanade/tachiyomi/source/model/Page;)Lokhttp3/Request;

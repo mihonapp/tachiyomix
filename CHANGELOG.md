@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SManga.rating`; Source-provided rating of the manga, with its score and optional vote count.
 - `SManga.originalLanguage`; Language the manga was originally published in, represented as an IETF BCP 47 language tag.
 - `SManga.externalLinks`; Links to other sites about the manga (e.g., official site or store).
+- `SManga.extraInfo`; Labelled information about the manga that has no property of its own (e.g., publisher or release year).
 - `SManga.trackers`; Ids of the manga on supported trackers, letting the app match tracker entries without searching.
 - `SManga.stats`; Views, likes and followers of the manga.
 - `SChapter.thumbnail`; Optional thumbnail image of the chapter, with its aspect ratio.

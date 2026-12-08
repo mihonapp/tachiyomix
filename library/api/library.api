@@ -441,6 +441,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun getContentRating ()Leu/kanade/tachiyomi/source/model/SManga$ContentRating;
 	public abstract fun getDescription ()Ljava/lang/String;
 	public abstract fun getExternalLinks ()Ljava/util/List;
+	public abstract fun getExtraInfo ()Ljava/util/List;
 	public abstract fun getGenre ()Ljava/lang/String;
 	public abstract fun getGenres ()Ljava/util/List;
 	public abstract fun getInitialized ()Z
@@ -463,6 +464,7 @@ public abstract interface class eu/kanade/tachiyomi/source/model/SManga {
 	public abstract fun setContentRating (Leu/kanade/tachiyomi/source/model/SManga$ContentRating;)V
 	public abstract fun setDescription (Ljava/lang/String;)V
 	public abstract fun setExternalLinks (Ljava/util/List;)V
+	public abstract fun setExtraInfo (Ljava/util/List;)V
 	public abstract fun setGenre (Ljava/lang/String;)V
 	public abstract fun setGenres (Ljava/util/List;)V
 	public abstract fun setInitialized (Z)V
@@ -509,6 +511,12 @@ public final class eu/kanade/tachiyomi/source/model/SManga$ExternalLink {
 	public final fun getLabel ()Ljava/lang/String;
 	public final fun getLanguage ()Ljava/lang/String;
 	public final fun getUrl ()Ljava/lang/String;
+}
+
+public final class eu/kanade/tachiyomi/source/model/SManga$ExtraInfo {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
 }
 
 public final class eu/kanade/tachiyomi/source/model/SManga$Rating {

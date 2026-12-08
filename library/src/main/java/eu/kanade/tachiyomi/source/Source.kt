@@ -1,5 +1,7 @@
 package eu.kanade.tachiyomi.source
 
+import eu.kanade.tachiyomi.source.filter.Filter
+import eu.kanade.tachiyomi.source.filter.FilterValues
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.Page
@@ -56,7 +58,25 @@ interface Source {
     /**
      * Returns the list of filters for the source.
      */
+    @Deprecated("Use the filter API instead", ReplaceWith("getFilters"))
     fun getFilterList(): FilterList = throw Exception("Stub!")
+
+    /**
+     * Returns the filters the source accepts for [getSearchManga].
+     *
+     * May do I/O, for example to fetch a list of genres. The source caches what it fetched: this
+     * may be called often and concurrently, and should return without I/O once the data is there.
+     * The list may differ between calls (after a login, a preference change, a fetch), but an id
+     * keeps its meaning.
+     *
+     * [getSearchManga] does not depend on this having been called.
+     *
+     * @since tachiyomix 1.7
+     * @return the filters in display order, empty if there are none. Ids are unique within the
+     * list, [Filter.Section] members included.
+     * @throws Exception if the filters could not be loaded. A later call tries again.
+     */
+    suspend fun getFilters(): List<Filter> = throw Exception("Stub!")
 
     /**
      * Get a page with a list of manga.
@@ -77,12 +97,24 @@ interface Source {
     /**
      * Get a page with a list of manga.
      *
+     * @since tachiyomix 1.7
+     * @param page the page number to retrieve.
+     * @param query the search query, empty if there is none.
+     * @param filters values for the filters of [getFilters]. A filter without a value has its
+     * default.
+     */
+    suspend fun getSearchManga(page: Int, query: String, filters: FilterValues): MangasPage = throw Exception("Stub!")
+
+    /**
+     * Get a page with a list of manga.
+     *
      * @since tachiyomix 1.6
      * @param page the page number to retrieve.
      * @param query the search query.
      * @param filters the list of filters to apply.
      */
-    suspend fun getSearchManga(page: Int, query: String, filters: FilterList): MangasPage
+    @Deprecated("Use the filter API instead", ReplaceWith("getSearchManga"))
+    suspend fun getSearchManga(page: Int, query: String, filters: FilterList): MangasPage = throw Exception("Stub!")
 
     /**
      * Fetches updated information for a manga.

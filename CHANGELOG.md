@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Page.musicKey`; Music to play while the page is shown, one continuous track across pages with the same key.
 - `SChapter.hasMusic`; Whether the chapter has background music.
 - `HttpSource.musicRequest`; Request for the music of `Page.musicKey`.
+- `SourceMigrators` and `SourceMigrator`, declared with the `tachiyomix.migratorClass` metadata; Move library entries into an extension's sources, such as those of the per-language sources a `SourceFactory` used to create, merging entries that turn out to be the same.
 
 ### Deprecated
 - `Page.index`, `Page.uri` and the `Page` constructor with them; Deprecated with no replacement, as the app doesn't use them.

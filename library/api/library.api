@@ -179,6 +179,27 @@ public abstract interface class eu/kanade/tachiyomi/source/SourceFactory {
 	public abstract fun createSources ()Ljava/util/List;
 }
 
+public abstract interface class eu/kanade/tachiyomi/source/SourceMigrator {
+	public fun getFromSourceIds ()Ljava/util/Set;
+	public abstract fun getSourceId ()J
+	public abstract fun getVersion ()I
+	public abstract fun migrate (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/kanade/tachiyomi/source/SourceMigrator$DefaultImpls {
+	public static fun getFromSourceIds (Leu/kanade/tachiyomi/source/SourceMigrator;)Ljava/util/Set;
+}
+
+public final class eu/kanade/tachiyomi/source/SourceMigrator$Entry {
+	public fun <init> (JLeu/kanade/tachiyomi/source/model/SManga;)V
+	public final fun getManga ()Leu/kanade/tachiyomi/source/model/SManga;
+	public final fun getSourceId ()J
+}
+
+public abstract interface class eu/kanade/tachiyomi/source/SourceMigrators {
+	public abstract fun invoke ()Ljava/util/List;
+}
+
 public abstract interface class eu/kanade/tachiyomi/source/UnmeteredSource {
 }
 

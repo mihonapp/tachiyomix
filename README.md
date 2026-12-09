@@ -47,6 +47,9 @@ Extensions are required to declare the following features and metadata to be cor
 
         <!-- The fully qualified (or relative to package name) class name of the extension -->
         <meta-data android:name="tachiyomi.extension.class" android:value=".Mihon" />
+
+        <!-- Optional: the class name of a SourceMigrators, whose migrators move library entries into the extension's sources -->
+        <!-- <meta-data android:name="tachiyomix.migratorClass" android:value=".MihonMigrators" /> -->
     </application>
 </manifest>
 ```

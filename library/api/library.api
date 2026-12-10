@@ -314,10 +314,11 @@ public final class eu/kanade/tachiyomi/source/model/MangasPage {
 }
 
 public final class eu/kanade/tachiyomi/source/model/Page {
-	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Landroid/net/Uri;)V
+	public fun <init> ()V
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Landroid/net/Uri;)V
 	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Landroid/net/Uri;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getImageUrl ()Ljava/lang/String;
 	public final fun getIndex ()I
 	public final fun getMusicKey ()Ljava/lang/String;

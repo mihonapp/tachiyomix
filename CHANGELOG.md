@@ -32,7 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `HttpSource.musicRequest`; Request for the music of `Page.musicKey`.
 
 ### Deprecated
-- `Page.uri` and the `Page` constructor with `uri`; Not used by sources.
+- `Page.index`, `Page.uri` and the `Page` constructor with them; Deprecated with no replacement, as the app doesn't use them.
 
 ### Removed
 - `SManga.score`; Removed in favor of `SManga.rating`.

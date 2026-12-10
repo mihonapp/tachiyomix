@@ -4,7 +4,6 @@ import android.net.Uri
 
 @Suppress("Unused")
 class Page(
-    val index: Int,
     val url: String = "",
     var imageUrl: String? = null,
     /**
@@ -20,17 +19,20 @@ class Page(
      */
     var musicKey: String? = null,
 ) {
+    @Deprecated("Not used by the app")
+    val index: Int = throw Exception("Stub!")
+
     @Deprecated("Not used by sources")
     var uri: Uri? = null
 
     @Suppress("DEPRECATION")
-    @Deprecated("Kept for extensions built before musicKey", level = DeprecationLevel.HIDDEN)
+    @Deprecated("The app doesn't utilize the index and uri fields", ReplaceWith("Page(url, imageUrl)"))
     constructor(
         index: Int,
         url: String = "",
         imageUrl: String? = null,
         uri: Uri? = null,
-    ) : this(index, url, imageUrl) {
+    ) : this(url, imageUrl) {
         this.uri = uri
     }
 }
